@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi Tiếng Anh Tương Tác - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-bg-1: #8854C0;
+            --primary-bg-2: #FDCB6E;
+            --primary-bg-3: #00C9A7;
+            --primary-bg-4: #FF7675;
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-color: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #E84393);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            padding: 20px 10px 60px 10px;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M20,10 L23,17 L30,20 L23,23 L20,30 L17,23 L10,20 L17,17 Z' /%3E%3Ccircle cx='80' cy='30' r='8' /%3E%3Cpath d='M70,80 C70,75 80,70 85,80 C90,70 100,75 100,80 C100,90 85,98 85,98 C85,98 70,90 70,80 Z' /%3E%3Ccircle cx='30' cy='85' r='5' /%3E%3Cpath d='M100,20 L105,25 L100,30 L95,25 Z' /%3E%3C/g%3E%3C/svg%3E");
+            animation: floatPattern 30s linear infinite;
+        }
+
+        @keyframes floatPattern {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 12px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-bottom: 15px;
+            border: 3px solid #FFF;
+        }
+
+        .author-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #6C5CE7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .alert-box {
+            background: #FFEAA7;
+            border: 3px dashed #FDCB6E;
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.99); }
+            100% { transform: scale(1.01); }
+        }
+
+        .alert-title {
+            color: #D63031;
+            font-size: 1.15rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .alert-text {
+            color: #2D3436;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .alert-highlight {
+            color: #E84393;
+            font-weight: 800;
+            text-decoration: underline;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border: 4px solid #FFF;
+        }
+
+        .section-header {
+            background: #6C5CE7;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+        }
+
+        .question-card {
+            background: #F8F9FA;
+            border: 2px solid #E9ECEF;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .question-num {
+            font-weight: 800;
+            color: #6C5CE7;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .opt-btn {
+            background: #FFFFFF;
+            border: 2px solid #DFE6E9;
+            border-bottom: 6px solid #B2BEC3;
+            border-radius: 18px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2D3436;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+            outline: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .opt-btn:hover:not([disabled]) {
+            transform: translateY(-2px);
+            background: #F1F2F6;
+            border-color: #74B9FF;
+        }
+
+        .opt-btn:active:not([disabled]) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        .opt-btn.correct {
+            background: #00D26A !important;
+            border-color: #00B85C !important;
+            border-bottom: 6px solid #00994D !important;
+            color: white !important;
+        }
+
+        .opt-btn.wrong {
+            background: #FF4757 !important;
+            border-color: #E84118 !important;
+            border-bottom: 6px solid #C23616 !important;
+            color: white !important;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .fill-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .fill-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: 2px solid #DFE6E9;
+            border-radius: 15px;
+            outline: none;
+        }
+
+        .check-btn {
+            background: #6C5CE7;
+            color: white;
+            border: none;
+            border-bottom: 4px solid #4834D4;
+            padding: 12px 25px;
+            font-weight: 800;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .explanation-box {
+            display: none;
+            background: #F0F3FF;
+            border: 2px solid #A29BFE;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 15px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-header {
+            font-weight: 800;
+            color: #6C5CE7;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .exp-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #2D3436;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            background: #00C9A7;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 900;
+            padding: 15px 40px;
+            border: none;
+            border-bottom: 6px solid #009981;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(0,201,167,0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            background: #00D8B3;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 30px;
+            max-width: 520px;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 5px solid #6C5CE7;
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-score {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #6C5CE7;
+            margin: 15px 0;
+        }
+
+        .modal-msg {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2D3436;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #FF7675;
+            color: white;
+            border: none;
+            border-bottom: 4px solid #D63031;
+            padding: 10px 25px;
+            font-weight: 800;
+            border-radius: 15px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <header>
+            <div class="author-title">Giáo viên tạo: Ms Lê Hằng English</div>
+        </header>
+
+        <div class="alert-box">
+            <div class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+            <div class="alert-text">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+                <span class="alert-highlight">* Kéo tới đâu, làm tới đó! *</span>
+            </div>
+        </div>
+
+        <div id="quiz-body"></div>
+
+        <div class="submit-container">
+            <button class="submit-btn" onclick="calculateResult()">NỘP BÀI THI 🚀</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-card">
+            <h2 style="color: #6C5CE7; font-weight: 900;">🎉 KẾT QUẢ BÀI THI 🎉</h2>
+            <div class="modal-score" id="modalScoreText">0 / 0</div>
+            <div class="modal-msg" id="modalMsgText">Lời nhận xét sẽ hiện ở đây...</div>
+            <button class="close-btn" onclick="closeModal()">Đóng / Xem lại bài</button>
+        </div>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playDing() {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e){}
+        }
+
+        function playWrongSound() {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } catch(e){}
+        }
+
+        const questionsData = [
+            // Exercise 2
+            { id: 1, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "1. I often _______ breakfast at 6:30 a.m.", rawOptions: [{key:"A", text:"be", isCorrect:false}, {key:"B", text:"go", isCorrect:false}, {key:"C", text:"do", isCorrect:false}, {key:"D", text:"have", isCorrect:true}], explanation: "<b>Dịch nghĩa:</b> Tôi thường ăn sáng lúc 6:30 sáng.<br><b>Phân tích các đáp án:</b><br>- A. be / B. go / C. do: Không kết hợp tạo nghĩa ăn sáng.<br>- D. have: Cụm cố định 'have breakfast' (ăn sáng).<br><b>👉 Lý do chọn D:</b> Cụm từ cố định chỉ việc ăn sáng là 'have breakfast'." },
+            { id: 2, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "2. It’s better for you to _______ exercise in the morning.", rawOptions: [{key:"A", text:"play", isCorrect:false}, {key:"B", text:"do", isCorrect:true}, {key:"C", text:"have", isCorrect:false}, {key:"D", text:"study", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Tốt hơn là bạn nên tập thể dục vào buổi sáng.<br><b>Phân tích các đáp án:</b><br>- A. play: Đi với các môn thể thao bóng/vợt.<br>- B. do: Cụm 'do exercise' (tập thể dục).<br>- C. have / D. study: Không kết hợp với exercise.<br><b>👉 Lý do chọn B:</b> Cụm động từ cố định: 'do exercise' (tập thể dục)." },
+            { id: 3, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "3. He _______ his homework every day.", rawOptions: [{key:"A", text:"does", isCorrect:true}, {key:"B", text:"makes", isCorrect:false}, {key:"C", text:"is", isCorrect:false}, {key:"D", text:"plays", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Cậu ấy làm bài tập về nhà mỗi ngày.<br><b>Phân tích các đáp án:</b><br>- A. does: Cụm 'do homework', chủ ngữ He chia 'does'.<br>- B. makes: Tạo ra (không dùng cho homework).<br>- C. is: Động từ To Be.<br>- D. plays: Chơi.<br><b>👉 Lý do chọn A:</b> Cụm từ cố định: 'do homework' (làm bài tập về nhà)." },
+            { id: 4, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "4. They don’t _______ football today.", rawOptions: [{key:"A", text:"to play", isCorrect:false}, {key:"B", text:"play", isCorrect:true}, {key:"C", text:"plays", isCorrect:false}, {key:"D", text:"playing", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Hôm nay họ không chơi bóng đá.<br><b>Phân tích các đáp án:</b><br>- A / C / D: Không đúng dạng sau trợ động từ don't.<br>- B. play: Động từ nguyên thể không 'to'.<br><b>👉 Lý do chọn B:</b> Sau trợ động từ 'don't', động từ theo sau giữ nguyên thể." },
+            { id: 5, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "5. We don’t _______ any history lessons on Monday.", rawOptions: [{key:"A", text:"have", isCorrect:true}, {key:"B", text:"has", isCorrect:false}, {key:"C", text:"having", isCorrect:false}, {key:"D", text:"to have", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Chúng tôi không có tiết học Lịch sử nào vào thứ Hai.<br><b>Phân tích các đáp án:</b><br>- A. have: Nguyên thể không 'to'.<br>- B / C / D: Chưa đúng dạng nguyên thể sau trợ động từ.<br><b>👉 Lý do chọn A:</b> Sau trợ động từ 'don't', động từ đi kèm là nguyên thể 'have'." },
+            { id: 6, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "6. Daniel _______ my new friend.", rawOptions: [{key:"A", text:"is", isCorrect:true}, {key:"B", text:"are", isCorrect:false}, {key:"C", text:"has", isCorrect:false}, {key:"D", text:"have", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Daniel là bạn mới của tôi.<br><b>Phân tích các đáp án:</b><br>- A. is: To Be số ít.<br>- B. are: To Be số nhiều.<br>- C / D: Có (Sai nghĩa).<br><b>👉 Lý do chọn A:</b> Chủ ngữ Daniel (1 người số ít) đi với động từ To Be 'is'." },
+            { id: 7, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "7. Nam forgot his _______ at home, so he can’t draw a circle.", rawOptions: [{key:"A", text:"calculator", isCorrect:false}, {key:"B", text:"compass", isCorrect:true}, {key:"C", text:"pencil case", isCorrect:false}, {key:"D", text:"pencil sharpener", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Nam quên cái compa ở nhà, nên cậu ấy không thể vẽ hình tròn.<br><b>Phân tích các đáp án:</b><br>- A. calculator: máy tính bỏ túi.<br>- B. compass: cái compa (Dụng cụ dùng vẽ hình tròn).<br>- C. pencil case: hộp bút.<br>- D. pencil sharpener: gọt bút chì.<br><b>👉 Lý do chọn B:</b> Dụng cụ chuyên dùng để vẽ hình tròn (draw a circle) là cái compa (compass)." },
+            { id: 8, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "8. Tim often _______ his bicycle to school.", rawOptions: [{key:"A", text:"ride", isCorrect:false}, {key:"B", text:"rides", isCorrect:true}, {key:"C", text:"riding", isCorrect:false}, {key:"D", text:"to ride", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Tim thường đi xe đạp đến trường.<br><b>Phân tích các đáp án:</b><br>- A. ride: Chưa chia theo chủ ngữ Tim.<br>- B. rides: Động từ chia số ít ở Hiện tại đơn.<br>- C / D: Không làm động từ chính.<br><b>👉 Lý do chọn B:</b> 'often' chia Hiện tại đơn. Chủ ngữ Tim (số ít) đi với động từ 'rides'." },
+            { id: 9, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "9. What is your _______ subject at school?", rawOptions: [{key:"A", text:"like", isCorrect:false}, {key:"B", text:"excited", isCorrect:false}, {key:"C", text:"nice", isCorrect:false}, {key:"D", text:"favorite", isCorrect:true}], explanation: "<b>Dịch nghĩa:</b> Môn học yêu thích nhất của bạn ở trường là gì?<br><b>Phân tích các đáp án:</b><br>- A / B / C: Không ghép thành cụm chỉ môn học yêu thích.<br>- D. favorite: Cụm 'favorite subject' (môn học yêu thích).<br><b>👉 Lý do chọn D:</b> Cụm từ cố định: 'favorite subject' (môn học yêu thích nhất)." },
+            { id: 10, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "10. I _______ the football club at school.", rawOptions: [{key:"A", text:"join", isCorrect:true}, {key:"B", text:"do", isCorrect:false}, {key:"C", text:"play", isCorrect:false}, {key:"D", text:"read", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Tôi tham gia câu lạc bộ bóng đá ở trường.<br><b>Phân tích các đáp án:</b><br>- A. join: Tham gia (join the club).<br>- B / C / D: Không đi trực tiếp với từ 'the club'.<br><b>👉 Lý do chọn A:</b> Động từ 'join' có nghĩa là tham gia vào một câu lạc bộ (join the club)." },
+            { id: 11, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "11. My sister and I _______ to school on foot.", rawOptions: [{key:"A", text:"goes", isCorrect:false}, {key:"B", text:"rides", isCorrect:false}, {key:"C", text:"go", isCorrect:true}, {key:"D", text:"ride", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Chị tôi và tôi đi bộ đến trường.<br><b>Phân tích các đáp án:</b><br>- A / B: Chia số ít (Sai vì chủ ngữ 2 người My sister and I = số nhiều).<br>- C. go: Cụm 'go to school on foot' (đi bộ đi học).<br>- D. ride: Đi xe (Không dùng với 'on foot').<br><b>👉 Lý do chọn C:</b> Cụm từ đi bộ đi học: 'go to school on foot'. Chủ ngữ số nhiều đi với 'go'." },
+            { id: 12, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "12. Mr. John and Miss Sarah _______ English at our school.", rawOptions: [{key:"A", text:"teach", isCorrect:true}, {key:"B", text:"teaches", isCorrect:false}, {key:"C", text:"play", isCorrect:false}, {key:"D", text:"plays", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Thầy John và cô Sarah dạy tiếng Anh ở trường chúng tôi.<br><b>Phân tích các đáp án:</b><br>- A. teach: Dạy (Giữ nguyên cho chủ ngữ số nhiều).<br>- B. teaches: Chia số ít.<br>- C / D: Chơi (Sai nghĩa).<br><b>👉 Lý do chọn A:</b> Chủ ngữ 'Mr. John and Miss Sarah' là 2 người (số nhiều) -> Động từ dạy học 'teach' giữ nguyên thể." },
+            { id: 13, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "13. School _______ at 7:30 a.m. every day.", rawOptions: [{key:"A", text:"finish", isCorrect:false}, {key:"B", text:"starts", isCorrect:true}, {key:"C", text:"study", isCorrect:false}, {key:"D", text:"have", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Trường học bắt đầu lúc 7:30 sáng mỗi ngày.<br><b>Phân tích các đáp án:</b><br>- A. finish / C. study / D. have: Chưa chia số ít theo chủ ngữ 'School'.<br>- B. starts: Bắt đầu (Đã chia số ít).<br><b>👉 Lý do chọn B:</b> 'School' là chủ ngữ số ít, hành động bắt đầu lúc 7:30 sáng chia Hiện tại đơn thành 'starts'." },
+            { id: 14, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "14. There are two pillows and a _______ on the bed.", rawOptions: [{key:"A", text:"fridge", isCorrect:false}, {key:"B", text:"sofa", isCorrect:false}, {key:"C", text:"blanket", isCorrect:true}, {key:"D", text:"cupboard", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Có hai chiếc gối và một chiếc chăn ở trên giường.<br><b>Phân tích các đáp án:</b><br>- A. fridge: tủ lạnh (Trong bếp).<br>- B. sofa: ghế sofa (Phòng khách).<br>- C. blanket: chiếc chăn (Trên giường).<br>- D. cupboard: tủ chén.<br><b>👉 Lý do chọn C:</b> Đồ dùng nằm trên giường (on the bed) cùng gối là chiếc chăn (blanket)." },
+            { id: 15, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "15. My parents sleep in a big _______.", rawOptions: [{key:"A", text:"kitchen", isCorrect:false}, {key:"B", text:"dining room", isCorrect:false}, {key:"C", text:"bedroom", isCorrect:true}, {key:"D", text:"bathroom", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Bố mẹ tôi ngủ trong một phòng ngủ lớn.<br><b>Phân tích các đáp án:</b><br>- A. kitchen: nhà bếp.<br>- B. dining room: phòng ăn.<br>- C. bedroom: phòng ngủ.<br>- D. bathroom: phòng tắm.<br><b>👉 Lý do chọn C:</b> Hành động ngủ (sleep) diễn ra ở phòng ngủ (bedroom)." },
+            { id: 16, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "16. We have a shower and a _______ in the bathroom.", rawOptions: [{key:"A", text:"cooker", isCorrect:false}, {key:"B", text:"bathtub", isCorrect:true}, {key:"C", text:"TV", isCorrect:false}, {key:"D", text:"dining table", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Chúng tôi có vòi hoa sen và một bồn tắm trong phòng tắm.<br><b>Phân tích các đáp án:</b><br>- A. cooker: bếp nấu.<br>- B. bathtub: bồn tắm.<br>- C. TV: tivi.<br>- D. dining table: bàn ăn.<br><b>👉 Lý do chọn B:</b> Thiết bị tắm rửa nằm trong phòng tắm (bathroom) là bồn tắm (bathtub)." },
+            { id: 17, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "17. There are many clothes and things on the floor. It’s really _______.", rawOptions: [{key:"A", text:"clean", isCorrect:false}, {key:"B", text:"messy", isCorrect:true}, {key:"C", text:"interesting", isCorrect:false}, {key:"D", text:"tidy", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Có rất nhiều quần áo và đồ đạc trên sàn nhà. Nó thực sự bừa bộn.<br><b>Phân tích các đáp án:</b><br>- A. clean: sạch sẻ.<br>- B. messy: bừa bộn, lộn xộn.<br>- C. interesting: thú vị.<br>- D. tidy: ngăn nắp.<br><b>👉 Lý do chọn B:</b> Đồ đạc vứt lung tung trên sàn làm cho căn phòng trở nên bừa bộn (messy)." },
+            { id: 18, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "18. Their family lives in a villa. It’s big and _______.", rawOptions: [{key:"A", text:"comfortable", isCorrect:true}, {key:"B", text:"talkative", isCorrect:false}, {key:"C", text:"sociable", isCorrect:false}, {key:"D", text:"cheerful", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Gia đình họ sống trong một căn biệt thự. Nó rất to và thoải mái.<br><b>Phân tích các đáp án:</b><br>- A. comfortable: thoải mái, tiện nghi (Tả nhà cửa).<br>- B / C / D: Tả tính cách con người (nói nhiều, hòa đồng, vui vẻ).<br><b>👉 Lý do chọn A:</b> Tính từ mô tả ngôi nhà/biệt thự rộng rãi và tiện nghi là 'comfortable'." },
+            { id: 19, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "19. Hoa lives _______ Ho Chi Minh city.", rawOptions: [{key:"A", text:"in", isCorrect:true}, {key:"B", text:"at", isCorrect:false}, {key:"C", text:"on", isCorrect:false}, {key:"D", text:"to", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Hoa sống ở thành phố Hồ Chí Minh.<br><b>Phân tích các đáp án:</b><br>- A. in: Dùng trước tên thành phố/đất nước (in Ho Chi Minh city).<br>- B. at: Dùng trước địa chỉ cụ thể/mặt số.<br>- C. on: Dùng trước tên đường.<br>- D. to: Đến.<br><b>👉 Lý do chọn A:</b> Giới từ đứng trước tên thành phố lớn luôn là 'in'." },
+            { id: 20, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "20. There is a big photo of her family _______ her room’s wall.", rawOptions: [{key:"A", text:"on", isCorrect:true}, {key:"B", text:"in", isCorrect:false}, {key:"C", text:"between", isCorrect:false}, {key:"D", text:"among", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Có một bức ảnh lớn của gia đình cô ấy trên tường phòng.<br><b>Phân tích các đáp án:</b><br>- A. on: Trôi/treo trên bề mặt bức tường (on the wall).<br>- B / C / D: Không đi với cụm the wall.<br><b>👉 Lý do chọn A:</b> Vị trí tiếp xúc trên bề mặt bức tường dùng giới từ 'on'." },
+            { id: 21, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "21. Lan has to stay _______ home to clean the furniture.", rawOptions: [{key:"A", text:"at", isCorrect:true}, {key:"B", text:"under", isCorrect:false}, {key:"C", text:"by", isCorrect:false}, {key:"D", text:"in", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Lan phải ở nhà để lau chùi đồ nội thất.<br><b>Phân tích các đáp án:</b><br>- A. at: Cụm 'stay at home' (ở nhà).<br>- B / C / D: Không đi với cụm stay home.<br><b>👉 Lý do chọn A:</b> Cụm từ cố định: 'stay at home' (ở nhà)." },
+            { id: 22, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "22. Nam can wait hours for his friends without getting angry. He is a ________ boy.", rawOptions: [{key:"A", text:"hard-working", isCorrect:false}, {key:"B", text:"free", isCorrect:false}, {key:"C", text:"patient", isCorrect:true}, {key:"D", text:"handsome", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Nam có thể đợi bạn nhiều giờ mà không tức giận. Cậu ấy là một cậu bé kiên nhẫn.<br><b>Phân tích các đáp án:</b><br>- A. hard-working: chăm chỉ.<br>- B. free: rảnh rỗi.<br>- C. patient: kiên nhẫn.<br>- D. handsome: đẹp trai.<br><b>👉 Lý do chọn C:</b> Hành động biết kiên trì chờ đợi thể hiện sự kiên nhẫn (patient)." },
+            { id: 23, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "23. Lan is always ________. She studies more than four hours a day and never misses her homework.", rawOptions: [{key:"A", text:"active", isCorrect:false}, {key:"B", text:"hard-working", isCorrect:true}, {key:"C", text:"beautiful", isCorrect:false}, {key:"D", text:"clever", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Lan luôn luôn chăm chỉ. Cô ấy học hơn 4 tiếng một ngày và không bỏ sót bài tập.<br><b>Phân tích các đáp án:</b><br>- A. active: năng động.<br>- B. hard-working: chăm chỉ.<br>- C. beautiful: đẹp.<br>- D. clever: thông minh.<br><b>👉 Lý do chọn B:</b> Học hành siêng năng chăm chỉ thể hiện tính cách hard-working." },
+            { id: 24, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "24. My brother can do all difficult Math exercises. He is very ________.", rawOptions: [{key:"A", text:"intelligent", isCorrect:true}, {key:"B", text:"confident", isCorrect:false}, {key:"C", text:"careful", isCorrect:false}, {key:"D", text:"shy", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Anh tôi có thể giải hết bài tập Toán khó. Cậu ấy rất thông minh.<br><b>Phân tích các đáp án:</b><br>- A. intelligent: thông minh.<br>- B. confident: tự tin.<br>- C. careful: cẩn thận.<br>- D. shy: nhút nhát.<br><b>👉 Lý do chọn A:</b> Giải toán khó chứng tỏ tư duy thông minh (intelligent)." },
+            { id: 25, type: "mc", section: "VOCABULARY & GRAMMAR - Exercise 2", question: "25. Please be ________ when you have to use fire to cook.", rawOptions: [{key:"A", text:"careful", isCorrect:true}, {key:"B", text:"quiet", isCorrect:false}, {key:"C", text:"noisy", isCorrect:false}, {key:"D", text:"happy", isCorrect:false}], explanation: "<b>Dịch nghĩa:</b> Hãy cẩn thận khi bạn phải dùng lửa để nấu ăn.<br><b>Phân tích các đáp án:</b><br>- A. careful: cẩn thận.<br>- B. quiet: yên tĩnh.<br>- C. noisy: ồn ào.<br>- D. happy: vui vẻ.<br><b>👉 Lý do chọn A:</b> Dùng lửa nấu ăn nguy hiểm nên cần phải cẩn thận (careful)." },
+
+            // Exercise 3
+            { id: 26, type: "fill", section: "Exercise 3: Put the verbs in brackets in the correct form.", question: "1. It (be) .......... a fact that smart phone (help) .......... us a lot in our life.", correctAns: "is / helps", explanation: "<b>Đáp án đúng:</b> is / helps<br><b>Dịch câu:</b> Việc điện thoại thông minh giúp ích cho chúng ta nhiều trong cuộc sống là một sự thật.<br><b>Giải thích:</b> Sự thật hiển nhiên chia Hiện tại đơn. Chủ ngữ It -> is; chủ ngữ smart phone (số ít) -> helps." },
+            { id: 27, type: "fill", section: "Exercise 3: Put the verbs in brackets in the correct form.", question: "2. Our Math lesson usually (finish) .......... at 4.00 p.m.", correctAns: "finishes", explanation: "<b>Đáp án đúng:</b> finishes<br><b>Dịch câu:</b> Tiết học Toán của chúng tôi thường kết thúc lúc 4:00 chiều.<br><b>Giải thích:</b> 'usually' chia Hiện tại đơn. Chủ ngữ 'Our Math lesson' (số ít), đuôi -sh thêm -es -> finishes." },
+            { id: 28, type: "fill", section: "Exercise 3: Put the verbs in brackets in the correct form.", question: "3. The reason why Susan (not eat) .......... meat is that she (be) .......... a vegetarian.", correctAns: "doesn't eat / is", explanation: "<b>Đáp án đúng:</b> doesn't eat / is (hoặc does not eat / is)<br><b>Dịch câu:</b> Lý do Susan không ăn thịt là vì cô ấy là người ăn chay.<br><b>Giải thích:</b> Sự thật ở hiện tại đơn. Chủ ngữ Susan số ít phủ định -> doesn't eat; she -> is." },
+            { id: 29, type: "fill", section: "Exercise 3: Put the verbs in brackets in the correct form.", question: "4. People in Ho Chi Minh City (be) .......... very friendly and they (smile) .......... a lot.", correctAns: "are / smile", explanation: "<b>Đáp án đúng:</b> are / smile<br><b>Dịch câu:</b> Con người ở TP.HCM rất thân thiện và họ cười rất nhiều.<br><b>Giải thích:</b> Tả tính cách/thực tế ở hiện tại. Chủ ngữ People (số nhiều) -> are; chủ ngữ they -> smile." },
+            { id: 30, type: "fill", section: "Exercise 3: Put the verbs in brackets in the correct form.", question: "5. Look! He (smoke) .......... in the non-smoking area.", correctAns: "is smoking", explanation: "<b>Đáp án đúng:</b> is smoking<br><b>Dịch câu:</b> Nhìn kìa! Cậu ấy đang hút thuốc ở khu vực cấm hút thuốc.<br><b>Giải thích:</b> 'Look!' dấu hiệu Hiện tại tiếp diễn. Chủ ngữ He đi với 'is smoking' (bỏ e thêm ing)." },
+            { id: 31, type: "fill", section: "Exercise 3: Put the verbs in brackets in the correct form.", question: "6. My brother (tour) .......... Italy at the moment.", correctAns: "is touring", explanation: "<b>Đáp án đúng:</b> is touring<br><b>Dịch câu:</b> Anh tôi đang đi du lịch quanh nước Ý vào lúc này.<br><b>Giải thích:</b> 'at the moment' chia Hiện tại tiếp diễn. Chủ ngữ My brother (số ít) -> is touring." },
+            { id: 32, type: "fill", section: "Exercise 3: Put the verbs in brackets in the correct form.", question: "7. I (wear) .......... a beautiful dress today because it's a special day.", correctAns: "am wearing", explanation: "<b>Đáp án đúng:</b> am wearing<br><b>Dịch câu:</b> Hôm nay tôi đang mặc một chiếc váy rất đẹp vì đây là một ngày đặc biệt.<br><b>Giải thích:</b> Hành động mặc trang phục tạm thời hôm nay (today) chia Hiện tại tiếp diễn: I -> am wearing." },
+            { id: 33, type: "fill", section: "Exercise 3: Put the verbs in brackets in the correct form.", question: "8. This valuable watch (belong) .......... to my mother now.", correctAns: "belongs", explanation: "<b>Đáp án đúng:</b> belongs<br><b>Dịch câu:</b> Chiếc đồng hồ quý giá này hiện thuộc về mẹ tôi.<br><b>Giải thích:</b> Động từ chỉ sự sở hữu 'belong' KHÔNG chia tiếp diễn dù có 'now'. Chủ ngữ số ít -> belongs." },
+
+            // Exercise 4
+            { id: 34, type: "fill", section: "Exercise 4: Word Formation", question: "1. He is certainly the finest .......... in Hollywood today. (ACT)", correctAns: "actor", explanation: "<b>Đáp án đúng:</b> actor<br><b>Dịch câu:</b> Anh ấy chắc chắn là nam diễn viên xuất sắc nhất ở Hollywood hiện nay.<br><b>Giải thích:</b> Sau tính từ 'finest' cần danh từ chỉ người 'actor' (nam diễn viên)." },
+            { id: 35, type: "fill", section: "Exercise 4: Word Formation", question: "2. He is a serious .........., and totally committed to his work. (ART)", correctAns: "artist", explanation: "<b>Đáp án đúng:</b> artist<br><b>Dịch câu:</b> Anh ấy là một nghệ sĩ nghiêm túc và hoàn toàn tận tụy với công việc.<br><b>Giải thích:</b> Sau mạo từ 'a' và tính từ 'serious' cần danh từ chỉ người 'artist' (nghệ sĩ)." },
+            { id: 36, type: "fill", section: "Exercise 4: Word Formation", question: "3. She’s very .......... on the design front. (CREATE)", correctAns: "creative", explanation: "<b>Đáp án đúng:</b> creative<br><b>Dịch câu:</b> Cô ấy rất sáng tạo trong lĩnh vực thiết kế.<br><b>Giải thích:</b> Sau 'very' cần một tính từ miêu tả phẩm chất 'creative' (sáng tạo)." },
+            { id: 37, type: "fill", section: "Exercise 4: Word Formation", question: "4. No special .......... is needed. (EQUIP)", correctAns: "equipment", explanation: "<b>Đáp án đúng:</b> equipment<br><b>Dịch câu:</b> Không cần thiết bị đặc biệt nào.<br><b>Giải thích:</b> Sau tính từ 'special' cần danh từ 'equipment' (thiết bị)." },
+            { id: 38, type: "fill", section: "Exercise 4: Word Formation", question: "5. I still find the job .......... (EXCITE)", correctAns: "exciting", explanation: "<b>Đáp án đúng:</b> exciting<br><b>Dịch câu:</b> Tôi vẫn thấy công việc này thật thú vị.<br><b>Giải thích:</b> Cấu trúc 'find something + adj'. Miêu tả tính chất công việc dùng 'exciting' (thú vị)." },
+            { id: 39, type: "fill", section: "Exercise 4: Word Formation", question: "6. History is an .......... subject. (INTEREST)", correctAns: "interesting", explanation: "<b>Đáp án đúng:</b> interesting<br><b>Dịch câu:</b> Lịch sử là một môn học thú vị.<br><b>Giải thích:</b> Bổ nghĩa cho danh từ chỉ vật 'subject' cần tính từ đuôi -ing 'interesting' (thú vị)." },
+            { id: 40, type: "fill", section: "Exercise 4: Word Formation", question: "7. What a .......... party! I’d like go to home. (BORE)", correctAns: "boring", explanation: "<b>Đáp án đúng:</b> boring<br><b>Dịch câu:</b> Thật là một bữa tiệc nhàm chán! Tôi muốn về nhà.<br><b>Giải thích:</b> Bổ nghĩa cho danh từ bữa tiệc 'party' dùng tính từ 'boring' (tẻ nhạt)." },
+            { id: 41, type: "fill", section: "Exercise 4: Word Formation", question: "8. Students of our school are .......... with one another. (FRIEND)", correctAns: "friendly", explanation: "<b>Đáp án đúng:</b> friendly<br><b>Dịch câu:</b> Học sinh trường chúng tôi rất thân thiện với nhau.<br><b>Giải thích:</b> Sau To Be 'are' cần tính từ 'friendly' (thân thiện)." },
+            { id: 42, type: "fill", section: "Exercise 4: Word Formation", question: "9. Be ..........! The ground is very wet and slippery. (CARE)", correctAns: "careful", explanation: "<b>Đáp án đúng:</b> careful<br><b>Dịch câu:</b> Hãy cẩn thận! Mặt đất đang rất wet và trơn trượt.<br><b>Giải thích:</b> Cấu trúc câu mệnh lệnh 'Be + careful' (Hãy cẩn thận)." },
+            { id: 43, type: "fill", section: "Exercise 4: Word Formation", question: "10. I keep my socks in the bottom .......... (DRAW)", correctAns: "drawer", explanation: "<b>Đáp án đúng:</b> drawer<br><b>Dịch câu:</b> Tôi cất tất của mình ở ngăn kéo dưới cùng.<br><b>Giải thích:</b> Danh từ ngăn kéo bàn/tủ là 'drawer'." },
+
+            // Exercise 5
+            { id: 44, type: "mc", section: "Exercise 5: Conversation Cloze Test", question: "Mi: No, I don’t, Mum. I (1) _______ my old bed. It’s so comfortable.", rawOptions: [{key:"A", text:"hate", isCorrect:false}, {key:"B", text:"love", isCorrect:true}, {key:"C", text:"dislike", isCorrect:false}, {key:"D", text:"unlike", isCorrect:false}], explanation: "<b>Dịch câu:</b> Con yêu chiếc giường cũ của con. Nó rất thoải mái.<br><b>Lý do chọn B:</b> Giường thoải mái (comfortable) nên Mi rất yêu thích nó (love)." },
+            { id: 45, type: "mc", section: "Exercise 5: Conversation Cloze Test", question: "But can I (2) _______ a new poster?", rawOptions: [{key:"A", text:"sell", isCorrect:false}, {key:"B", text:"buy", isCorrect:true}, {key:"C", text:"give", isCorrect:false}, {key:"D", text:"do", isCorrect:false}], explanation: "<b>Dịch câu:</b> Nhưng con có thể mua một tấm áp phích mới không?<br><b>Lý do chọn B:</b> Xin phép mẹ sắm đồ mới dùng động từ 'buy' (mua)." },
+            { id: 46, type: "mc", section: "Exercise 5: Conversation Cloze Test", question: "You can put them (3) _______ the wall in your new room.", rawOptions: [{key:"A", text:"in", isCorrect:false}, {key:"B", text:"near", isCorrect:false}, {key:"C", text:"on", isCorrect:true}, {key:"D", text:"at", isCorrect:false}], explanation: "<b>Dịch câu:</b> Con có thể dán chúng trên tường trong phòng mới.<br><b>Lý do chọn C:</b> Dán áp phích trên bề mặt tường dùng giới từ 'on the wall'." },
+            { id: 47, type: "mc", section: "Exercise 5: Conversation Cloze Test", question: "There (4) _______ only a lamp on it now.", rawOptions: [{key:"A", text:"is", isCorrect:true}, {key:"B", text:"are", isCorrect:false}, {key:"C", text:"isn’t", isCorrect:false}, {key:"D", text:"aren’t", isCorrect:false}], explanation: "<b>Dịch câu:</b> Bây giờ chỉ có một chiếc đèn ở trên đó.<br><b>Lý do chọn A:</b> 'a lamp' là danh từ số ít nên dùng 'There is'." },
+            { id: 48, type: "mc", section: "Exercise 5: Conversation Cloze Test", question: "Mi: (5) _______ to my bed, Mum.", rawOptions: [{key:"A", text:"Near", isCorrect:false}, {key:"B", text:"Behind", isCorrect:false}, {key:"C", text:"Next", isCorrect:true}, {key:"D", text:"Right", isCorrect:false}], explanation: "<b>Dịch câu:</b> Ở ngay bên cạnh giường của con, mẹ ạ.<br><b>Lý do chọn C:</b> Đi với giới từ 'to' chỉ có cụm 'Next to' (bên cạnh)." },
+            { id: 49, type: "mc", section: "Exercise 5: Conversation Cloze Test", question: "It can go (6) _______ the bookshelf and the desk.", rawOptions: [{key:"A", text:"next to", isCorrect:false}, {key:"B", text:"between", isCorrect:true}, {key:"C", text:"in front of", isCorrect:false}, {key:"D", text:"on the left", isCorrect:false}], explanation: "<b>Dịch câu:</b> Nó có thể đặt ở giữa giá sách và bàn học.<br><b>Lý do chọn B:</b> Cấu trúc ở giữa 2 vật: 'between A and B'." },
+            { id: 50, type: "mc", section: "Exercise 5: Conversation Cloze Test", question: "And don’t forget your new (7) _______. I’ve bought a bigger one so that you can put all your clothes in it.", rawOptions: [{key:"A", text:"wardrobe", isCorrect:true}, {key:"B", text:"fridge", isCorrect:false}, {key:"C", text:"ceiling fan", isCorrect:false}, {key:"D", text:"air-conditioner", isCorrect:false}], explanation: "<b>Dịch câu:</b> Và đừng quên chiếc tủ quần áo mới của con.<br><b>Lý do chọn A:</b> Đồ vật dùng để cất quần áo (put all your clothes in) là tủ quần áo (wardrobe)." },
+            { id: 51, type: "mc", section: "Exercise 5: Conversation Cloze Test", question: "How about putting it (8) _______ my bed, Mum?", rawOptions: [{key:"A", text:"above", isCorrect:false}, {key:"B", text:"under", isCorrect:false}, {key:"C", text:"on", isCorrect:false}, {key:"D", text:"opposite", isCorrect:true}], explanation: "<b>Dịch câu:</b> Thế còn việc đặt nó đối diện giường của con thì sao hả mẹ?<br><b>Lý do chọn D:</b> Vị trí kê tủ quần áo hợp lý trong phòng là 'opposite my bed' (đối diện giường)." },
+
+            // Exercise 6
+            { id: 52, type: "mc", section: "Exercise 6: Text Cloze Test", question: "One of my new (1) ________ is Yuri.", rawOptions: [{key:"A", text:"friend", isCorrect:false}, {key:"B", text:"friends", isCorrect:true}, {key:"C", text:"classmate", isCorrect:false}, {key:"D", text:"the friends", isCorrect:false}], explanation: "<b>Dịch câu:</b> Một trong những người bạn mới của tôi là Yuri.<br><b>Lý do chọn B:</b> Cấu trúc 'One of my + danh từ số nhiều' -> 'friends'." },
+            { id: 53, type: "mc", section: "Exercise 6: Text Cloze Test", question: "She (2) ________ from Japan.", rawOptions: [{key:"A", text:"comes", isCorrect:true}, {key:"B", text:"come", isCorrect:false}, {key:"C", text:"is coming", isCorrect:false}, {key:"D", text:"to come", isCorrect:false}], explanation: "<b>Dịch câu:</b> Cô ấy đến từ Nhật Bản.<br><b>Lý do chọn A:</b> Cụm từ 'come from' ở hiện tại đơn với chủ ngữ She (số ít) chia thành 'comes'." },
+            { id: 54, type: "mc", section: "Exercise 6: Text Cloze Test", question: "She (3) ________ big black eyes...", rawOptions: [{key:"A", text:"have", isCorrect:false}, {key:"B", text:"is", isCorrect:false}, {key:"C", text:"has", isCorrect:true}, {key:"D", text:"are", isCorrect:false}], explanation: "<b>Dịch câu:</b> Cô ấy có đôi mắt to màu đen...<br><b>Lý do chọn C:</b> Miêu tả ngoại hình 'S + has + đặc điểm' với chủ ngữ số ít She." },
+            { id: 55, type: "mc", section: "Exercise 6: Text Cloze Test", question: "...brown (4) ________ and a (5) ________ face.", rawOptions: [{key:"A", text:"nose", isCorrect:false}, {key:"B", text:"eyes", isCorrect:false}, {key:"C", text:"hair", isCorrect:true}, {key:"D", text:"mouth", isCorrect:false}], explanation: "<b>Dịch câu:</b> ...mái tóc màu nâu...<br><b>Lý do chọn C:</b> Từ 'brown' đi hợp lý nhất với mái tóc 'hair'." },
+            { id: 56, type: "mc", section: "Exercise 6: Text Cloze Test", question: "...and a (5) ________ face.", rawOptions: [{key:"A", text:"blonde", isCorrect:false}, {key:"B", text:"high", isCorrect:false}, {key:"C", text:"curly", isCorrect:false}, {key:"D", text:"beautiful", isCorrect:true}], explanation: "<b>Dịch câu:</b> ...và một khuôn mặt xinh đẹp.<br><b>Lý do chọn D:</b> Tính từ khen khuôn mặt là 'beautiful face' (khuôn mặt xinh đẹp)." },
+            { id: 57, type: "mc", section: "Exercise 6: Text Cloze Test", question: "She is (6) ________ friendly to everyone.", rawOptions: [{key:"A", text:"already", isCorrect:false}, {key:"B", text:"also", isCorrect:true}, {key:"C", text:"too", isCorrect:false}, {key:"D", text:"either", isCorrect:false}], explanation: "<b>Dịch câu:</b> Cô ấy cũng rất thân thiện với mọi người.<br><b>Lý do chọn B:</b> 'also' đứng sau động từ To Be 'is' để bổ sung ý 'cũng'." },
+            { id: 58, type: "mc", section: "Exercise 6: Text Cloze Test", question: "Yuri always (7) ________ me whenever I have any difficulty.", rawOptions: [{key:"A", text:"teaches", isCorrect:false}, {key:"B", text:"tells", isCorrect:false}, {key:"C", text:"helps", isCorrect:true}, {key:"D", text:"listens", isCorrect:false}], explanation: "<b>Dịch câu:</b> Yuri luôn luôn giúp đỡ tôi bất cứ khi nào tôi gặp khó khăn.<br><b>Lý do chọn C:</b> Khi gặp khó khăn (difficulty), bạn bè sẽ 'helps' (giúp đỡ)." },
+            { id: 59, type: "mc", section: "Exercise 6: Text Cloze Test", question: "I teach (8) ________ some Vietnamese, too.", rawOptions: [{key:"A", text:"him", isCorrect:false}, {key:"B", text:"me", isCorrect:false}, {key:"C", text:"them", isCorrect:false}, {key:"D", text:"her", isCorrect:true}], explanation: "<b>Dịch câu:</b> Tôi cũng dạy cô ấy một chút tiếng Việt.<br><b>Lý do chọn D:</b> Đại từ tân ngữ chỉ Yuri (nữ) là 'her'." },
+
+            // Exercise 7
+            { id: 60, type: "mc", section: "READING COMPREHENSION - Exercise 7", question: "A. Arrange sentences:<br>a. Houses have many different shapes and sizes.<br>b. A house is a building that is made for people to live in.<br>c. They may be as small as just one room, or they may have hundreds of rooms.", rawOptions: [{key:"A", text:"a-b-c", isCorrect:false}, {key:"B", text:"b-a-c", isCorrect:true}, {key:"C", text:"b-c-a", isCorrect:false}, {key:"D", text:"c-b-a", isCorrect:false}], explanation: "<b>Dịch câu:</b><br>- b. Nhà là công trình được xây cho con người ở (Định nghĩa chung).<br>- a. Nhà có nhiều hình dáng và kích thước khác nhau (Mở rộng).<br>- c. Chúng có thể nhỏ chỉ 1 phòng hoặc rộng hàng trăm phòng (Ví dụ chi tiết).<br><b>👉 Lý do chọn B:</b> Trình tự logic: Định nghĩa (b) -> Khái quát kích thước (a) -> Chi tiết căn phòng (c) -> b-a-c." },
+            { id: 61, type: "mc", section: "READING COMPREHENSION - Exercise 7", question: "B. Arrange sentences:<br>a. In the afternoon, I often meet friends or go shopping.<br>b. On weekends, I like to sleep in late.<br>c. I usually have a big breakfast with my family.<br>d. In the evening, we sometimes watch a movie together.<br>e. Sundays are for finishing homework and preparing for school.", rawOptions: [{key:"A", text:"c-b-a-d-e", isCorrect:false}, {key:"B", text:"a-b-c-d-e", isCorrect:false}, {key:"C", text:"e-b-c-a-d", isCorrect:false}, {key:"D", text:"b-c-a-d-e", isCorrect:true}], explanation: "<b>Dịch câu:</b><br>- b. Vào cuối tuần, tớ thích ngủ nướng.<br>- c. Tớ thường ăn sáng lớn với gia đình (Buổi sáng).<br>- a. Vào buổi chiều, tớ gặp bạn bè (Buổi chiều).<br>- d. Vào buổi tối, chúng tớ xem phim (Buổi tối).<br>- e. Chủ nhật là dành để làm xong bài tập (Tổng kết).<br><b>👉 Lý do chọn D:</b> Trình tự thời gian trong ngày: Mở đầu (b) -> Sáng (c) -> Chiều (a) -> Tối (d) -> Kết thúc Chủ nhật (e) -> b-c-a-d-e." }
+        ];
+
+        function shuffleArray(array) {
+            let cur = array.slice();
+            for (let i = cur.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cur[i], cur[j]] = [cur[j], cur[i]];
+            }
+            return cur;
+        }
+
+        function renderQuiz() {
+            const quizBody = document.getElementById('quiz-body');
+            let html = '';
+            let currentSection = '';
+
+            questionsData.forEach((q, idx) => {
+                if (q.section !== currentSection) {
+                    currentSection = q.section;
+                    html += `<div class="section-card"><div class="section-header">📌 ${currentSection}</div>`;
+                }
+
+                html += `
+                    <div class="question-card" id="q-card-${q.id}">
+                        <div class="question-num">Câu ${idx + 1}:</div>
+                        <div class="question-text">${q.question}</div>
+                `;
+
+                if (q.type === 'mc') {
+                    const shuffledOpts = shuffleArray(q.rawOptions);
+                    html += `<div class="options-grid" id="opt-container-${q.id}">`;
+                    shuffledOpts.forEach(opt => {
+                        html += `
+                            <button class="opt-btn" 
+                                    onclick="checkAnswer(${q.id}, ${opt.isCorrect}, this)" 
+                                    data-correct="${opt.isCorrect}">
+                                ${opt.text}
+                            </button>
+                        `;
+                    });
+                    html += `</div>`;
+                } else if (q.type === 'fill') {
+                    html += `
+                        <div class="fill-container">
+                            <input type="text" class="fill-input" id="input-${q.id}" placeholder="Nhập đáp án của con ở đây...">
+                            <button class="check-btn" onclick="checkFillAnswer(${q.id})">Kiểm tra 🚀</button>
+                        </div>
+                    `;
+                }
+
+                html += `
+                        <div class="explanation-box" id="exp-${q.id}">
+                            <div class="exp-header">💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+                            <div class="exp-content">${q.explanation}</div>
+                        </div>
+                    </div>
+                `;
+
+                if (idx === questionsData.length - 1 || questionsData[idx+1].section !== currentSection) {
+                    html += `</div>`;
+                }
+            });
+
+            quizBody.innerHTML = html;
+        }
+
+        let userScores = {};
+
+        function checkAnswer(qId, isCorrect, btnElement) {
+            const container = document.getElementById(`opt-container-${qId}`);
+            const buttons = container.querySelectorAll('.opt-btn');
+
+            buttons.forEach(btn => btn.setAttribute('disabled', 'true'));
+
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                playDing();
+                confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+                userScores[qId] = true;
+            } else {
+                btnElement.classList.add('wrong');
+                playWrongSound();
+                userScores[qId] = false;
+
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('data-correct') === 'true') {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            const expBox = document.getElementById(`exp-${qId}`);
+            expBox.style.display = 'block';
+        }
+
+        function checkFillAnswer(qId) {
+            const q = questionsData.find(item => item.id === qId);
+            const input = document.getElementById(`input-${qId}`);
+            const userAns = input.value.trim().toLowerCase();
+            const correctAns = q.correctAns.toLowerCase();
+
+            input.setAttribute('disabled', 'true');
+
+            if (userAns === correctAns || (correctAns.includes('/') && userAns.replace(/\s+/g, '') === correctAns.replace(/\s+/g, ''))) {
+                input.style.borderColor = '#00D26A';
+                input.style.backgroundColor = '#E6F9F0';
+                playDing();
+                confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+                userScores[qId] = true;
+            } else {
+                input.style.borderColor = '#FF4757';
+                input.style.backgroundColor = '#FFEAEB';
+                playWrongSound();
+                userScores[qId] = false;
+            }
+
+            const expBox = document.getElementById(`exp-${qId}`);
+            expBox.style.display = 'block';
+        }
+
+        function calculateResult() {
+            const total = questionsData.length;
+            let correctCount = 0;
+
+            for (let qId in userScores) {
+                if (userScores[qId] === true) correctCount++;
+            }
+
+            const percentage = (correctCount / total) * 100;
+            const scoreText = `${correctCount} / ${total}`;
+            let msg = '';
+
+            if (percentage < 50) {
+                msg = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! 💖";
+            } else if (percentage <= 80) {
+                msg = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! 🌟";
+            } else {
+                msg = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha! 🎉🏆";
+            }
+
+            document.getElementById('modalScoreText').innerText = scoreText;
+            document.getElementById('modalMsgText').innerText = msg;
+            document.getElementById('resultModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
